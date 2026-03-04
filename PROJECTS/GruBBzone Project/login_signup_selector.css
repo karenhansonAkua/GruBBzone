@@ -1,0 +1,83 @@
+body {
+  font-family: 'Outfit', sans-serif;
+  background: linear-gradient(135deg, #ffe1c4, #dcedc1);
+  margin: 0;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  animation: fadeInBody 1.5s ease-in-out;
+}
+
+.container {
+  max-width: 700px;
+  width: 100%;
+  background: #fff;
+  padding: 50px 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  text-align: center;
+  animation: scaleFadeIn 1s ease-in-out;
+}
+
+@keyframes fadeInBody {
+  from { opacity: 0; background-position: left; }
+  to { opacity: 1; background-position: right; }
+}
+
+@keyframes scaleFadeIn {
+  0% { transform: scale(0.95); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: #ff6600;
+}
+
+.tagline {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.section h2 {
+  font-size: 22px;
+  color: #2e7d32;
+  margin-bottom: 15px;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  background: #ff6600;
+  color: white;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 140px;
+}
+
+.btn:hover {
+  background: #e65100;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.subtext {
+  font-size: 14px;
+  color: #777;
+  margin-top: 15px;
+}

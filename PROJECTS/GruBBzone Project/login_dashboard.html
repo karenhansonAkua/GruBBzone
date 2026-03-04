@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GruBBzone Unified Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="login_dashboard.css">
+  <style>
+
+  </style>
+</head>
+<body>
+  <div class="login-container">
+   <h2>
+  Login to <span style="color: green;">GruBB</span><span style="color: orange;">zone</span>
+</h2>
+
+    <select id="userRole">
+      <option value="index.html">Customer</option>
+      <option value="rider_dashboard.html">Rider</option>
+      <option value="vendor_dashboard.html">Vendor</option>
+    </select>
+    <input type="email" placeholder="Email" required />
+    <input type="password" placeholder="Password" required />
+    <button onclick="loginUser()">Login</button>
+  </div>
+
+  <script>
+    
+    function loginUser() {
+      const role = document.getElementById("userRole").value;
+      const email = document.querySelector('input[type="email"]').value;
+      const name = email.split("@")[0]; // Dummy name extraction
+      const userData = {
+        name: name,
+        email: email,
+        role: role.includes("rider") ? "rider" : role.includes("vendor") ? "vendor" : "customer",
+        loggedIn: true
+      };
+      localStorage.setItem("grubbUser", JSON.stringify(userData));
+      window.location.href = role;
+    }
+
+</script>
+</body>
+</html>

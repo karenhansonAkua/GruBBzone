@@ -1,0 +1,88 @@
+/* Base styling */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #f9f7f3, #fff8e1);
+  margin: 0;
+  padding: 40px 20px;
+  text-align: center;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+/* Confirmation box */
+.box {
+  max-width: 420px;
+  background: #ffffff;
+  padding: 40px 30px;
+  border-radius: 16px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+  animation: fadeInZoom 0.8s ease-out;
+  z-index: 2;
+}
+
+/* Header text */
+h2 {
+  color: #43a047;
+  margin-bottom: 15px;
+  font-size: 26px;
+}
+
+/* Body text */
+p {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* Dashboard link */
+a {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 24px;
+  background: #ffa726;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+a:hover {
+  background: #fb8c00;
+  transform: scale(1.03);
+}
+
+/* Wallet display */
+#walletDisplay {
+  margin-top: 25px;
+  font-weight: bold;
+  font-size: 18px;
+  color: #333;
+}
+
+/* Confetti animation */
+@keyframes confetti {
+  0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(500px) rotate(360deg); opacity: 0; }
+}
+
+.confetti {
+  position: fixed;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  background: #ff7043;
+  opacity: 0;
+  animation: confetti 3s ease-out infinite;
+  z-index: 1;
+  border-radius: 50%;
+}
+
+/* Entry animation */
+@keyframes fadeInZoom {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}

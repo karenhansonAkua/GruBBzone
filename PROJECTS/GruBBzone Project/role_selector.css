@@ -1,0 +1,269 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Blurred background image layer */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('./images/photo_2025-06-22_10-00-25.jpg') center center / cover no-repeat fixed;
+  filter: blur(6px); /* You can adjust blur level here */
+  z-index: -2;
+}
+
+/* Optional dark overlay for better blending */
+body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3); /* tweak opacity for effect */
+  z-index: -1;
+}
+
+
+
+
+        .role-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+            animation: fadeInZoom 1.5s ease;
+        }
+
+        .role-container h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .roles {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .role-card {
+            background-color: #fff8e1;
+            border-radius: 15px;
+            padding: 25px;
+            width: 160px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            animation: bounceIn 1.5s ease;
+        }
+
+        .role-card:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .role-card img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .role-card p {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        @keyframes fadeInZoom {
+            0% {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    
+.customer-animation {
+  width: 160px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.customer {
+  position: relative;
+  width: 100px;
+  height: 120px;
+  margin: auto;
+  animation: bounceIn 1.5s ease;
+}
+
+.head {
+  width: 60px;
+  height: 60px;
+  background: #fddbb0;
+  border-radius: 50%;
+  margin: 0 auto;
+}
+
+.arm {
+  position: absolute;
+  top: 30px;
+  left: 40px;
+  width: 40px;
+  height: 10px;
+  background: #fddbb0;
+  transform-origin: left center;
+  animation: eatMove 2s infinite ease-in-out;
+  border-radius: 5px;
+}
+
+.fork {
+  position: absolute;
+  top: 25px;
+  left: 75px;
+  width: 10px;
+  height: 20px;
+  background: silver;
+  border-radius: 2px;
+}
+
+.plate {
+  position: absolute;
+  bottom: 0;
+  left: 20px;
+  width: 60px;
+  height: 15px;
+  background: white;
+  border: 2px solid #ccc;
+  border-radius: 50%;
+}
+
+.food {
+  position: absolute;
+  bottom: 5px;
+  left: 35px;
+  width: 10px;
+  height: 10px;
+  background: green;
+  border-radius: 50%;
+  animation: foodMove 2s infinite ease-in-out;
+}
+
+.customer-animation p {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #333;
+}
+
+@keyframes eatMove {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-40deg); }
+}
+
+@keyframes foodMove {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(-8px); opacity: 0.6; }
+}
+  
+.customer-animation {
+  width: 160px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.avatar {
+  position: relative;
+  width: 100px;
+  height: 120px;
+  margin: auto;
+  animation: bounceIn 1.5s ease;
+}
+
+.head {
+  width: 50px;
+  height: 50px;
+  background: #ffe0b2;
+  border-radius: 50%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.hand {
+  position: absolute;
+  top: 20px;
+  left: 60px;
+  width: 25px;
+  height: 8px;
+  background: #ffe0b2;
+  border-radius: 5px;
+  transform-origin: left center;
+  animation: eating 2s infinite ease-in-out;
+  z-index: 1;
+}
+
+.plate {
+  position: absolute;
+  bottom: 10px;
+  left: 20px;
+  width: 60px;
+  height: 12px;
+  background: white;
+  border: 2px solid #ccc;
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.food {
+  position: absolute;
+  bottom: 18px;
+  left: 40px;
+  width: 10px;
+  height: 10px;
+  background: green;
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.customer-animation p {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #333;
+}
+
+@keyframes eating {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-30deg); }
+}
+
+@keyframes bounceIn {
+  0% { transform: translateY(40px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}

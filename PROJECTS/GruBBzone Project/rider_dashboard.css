@@ -1,0 +1,189 @@
+/* Base Styles */
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #e0f7fa, #b2ebf2);
+  color: #333;
+}
+
+/* Header */
+h1 {
+  text-align: center;
+  color: #006064;
+  margin-bottom: 30px;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+/* Rider Profile */
+.profile {
+  text-align: center;
+  margin-bottom: 30px;
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  max-width: 500px;
+  margin-inline: auto;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  animation: fadeInDown 0.6s ease;
+}
+
+.profile img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  margin-bottom: 12px;
+  border: 3px solid #00acc1;
+}
+
+.profile h2 {
+  margin: 10px 0 5px;
+  font-size: 22px;
+  color: #007c91;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 14px;
+  color: white;
+}
+
+.available { background-color: #43a047; }
+.busy { background-color: #ffa000; }
+.offline { background-color: #e53935; }
+
+.status-toggle {
+  margin-top: 15px;
+}
+
+.status-toggle label {
+  font-weight: 600;
+  margin-right: 8px;
+  color: #555;
+}
+
+.status-toggle select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.status-toggle select:focus {
+  border-color: #00acc1;
+}
+
+/* Dashboard Grid */
+.dashboard {
+  max-width: 800px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Now exactly 2 per row */
+  gap: 30px;
+}
+
+
+/* Card Styles */
+.card {
+  background: #ffffff;
+  padding: 20px 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  animation: fadeInUp 0.6s ease;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.card h3 {
+  margin-top: 0;
+  color: #00796b;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+/* Order & History */
+.order, .history, .actions, .total {
+  border-top: 1px solid #eee;
+  padding-top: 12px;
+  margin-top: 10px;
+}
+
+
+
+.order p, .history p {
+  margin: 6px 0;
+  color: #444;
+  font-size: 15px;
+}
+
+/* Buttons */
+.btn {
+  margin-top: 10px;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #00bcd4, #007c91);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  display: inline-block;
+  box-shadow: 0 6px 12px rgba(0, 188, 212, 0.2);
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #0097a7, #005f6b);
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(0, 188, 212, 0.3);
+}
+
+.btn:active {
+  transform: scale(0.97);
+  box-shadow: 0 4px 10px rgba(0, 188, 212, 0.25);
+}
+
+/* No Orders Message */
+.no-orders {
+  text-align: center;
+  color: #777;
+  font-size: 16px;
+  margin-top: 20px;
+  font-style: italic;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Tweak */
+@media screen and (max-width: 480px) {
+  .btn {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    grid-template-columns: 1fr; /* stack cards on narrow screens */
+  }
+}
+

@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+     <meta content="width=device-width, initial-scale=1.0" name="viewport"/> 
+    <title>Dashboard Router - GruBBzone</title>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const role = localStorage.getItem('userRole');
+
+            if (!role) {
+                alert('No role found. Redirecting to login...');
+                window.location.href = 'index_simulated.html';
+                return;
+            }
+
+            switch (role.toLowerCase()) {
+                case 'customer':
+                    window.location.href = 'customer_dashboard.html';
+                    break;
+                case 'vendor':
+                    window.location.href = 'student_vendor_dashboard.html';
+                    break;
+                case 'rider':
+                    window.location.href = 'rider_dashboard.html';
+                    break;
+                case 'admin':
+                    window.location.href = 'admin_dashboard.html';
+                    break;
+                default:
+                    alert('Unknown role. Redirecting to homepage...');
+                    window.location.href = 'index_simulated.html';
+            }
+        });
+    </script>
+</head>
+<body>
+    <h2>Routing you to the right dashboard...</h2>
+</body>
+</html>

@@ -1,0 +1,162 @@
+/* General Styles */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to bottom right, #fff8e1, #e0f2f1);
+  margin: 0;
+  padding: 0;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Navigation Bar */
+nav {
+  background: linear-gradient(to right, #43a047, #2e7d32);
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #ffeb3b;
+}
+
+/* Main Container */
+.container {
+  max-width: 960px;
+  margin: 20px auto 0 auto; /* top margin only */
+  padding: 20px;
+}
+
+/* Profile Card */
+.profile {
+  background: white;
+  padding: 20px 30px;
+  margin-bottom: 20px;
+  border-radius: 8px; /* reduced from more rounded */
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  height: auto; /* allow height to adjust based on content */
+  border: 1px solid #eee; /* optional for a defined edge */
+}
+
+
+.profile img {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  border: 2px solid #f57c00;
+}
+
+/* Section Title */
+h2 {
+  color: #f57c00;
+  margin-top: 30px;
+  font-size: 24px;
+}
+
+/* Orders List */
+.orders {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Order Card */
+.order-card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.07);
+  animation: fadeSlide 0.5s ease;
+  transition: transform 0.2s ease;
+}
+
+.order-card:hover {
+  transform: scale(1.01);
+}
+
+.order-card h4 {
+  margin: 0 0 10px;
+  color: #333;
+}
+
+/* Order Details */
+.order-details {
+  font-size: 15px;
+  color: #444;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+/* Reorder Button */
+.reorder-btn {
+  background: #00c853;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.reorder-btn:hover {
+  background: #009624;
+}
+
+/* Empty Message */
+.empty-state {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 18px;
+  color: #888;
+  animation: fadeSlide 0.5s ease;
+}
+
+/* Animations */
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideFadeIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .profile {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: center;
+  }
+
+  .profile img {
+    margin-bottom: 10px;
+  }
+
+  nav a {
+    font-size: 14px;
+  }
+
+  .reorder-btn {
+    width: 100%;
+    padding: 10px;
+  }
+}

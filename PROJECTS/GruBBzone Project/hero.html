@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GruBBzone Hero</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="hero.css">
+</head>
+<body>
+
+<div class="container">
+  <img src="https://www.svgrepo.com/show/361440/food-service.svg" class="hero-img" alt="GruBBzone Mascot" />
+  <h1 id="greeting">Welcome to GruBBzone</h1>
+  <p>Eat well. Shop smart. Live easy — all in one app.</p>
+  <div class="buttons">
+    <a href="customer_dashboard.html" class="hero-btn">Start Ordering</a>
+    <a href="restaurants.html" class="hero-btn alt-btn">Browse Restaurants</a>
+  </div>
+</div>
+
+<script>
+  const greetingText = document.getElementById("greeting");
+  const hour = new Date().getHours();
+  if (hour < 12) greetingText.textContent = "Good Morning! Welcome to GruBBzone";
+  else if (hour < 18) greetingText.textContent = "Good Afternoon! Welcome to GruBBzone";
+  else greetingText.textContent = "Good Evening! Welcome to GruBBzone";
+</script>
+
+</body>
+</html>

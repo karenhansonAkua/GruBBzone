@@ -1,0 +1,107 @@
+/* =============== Global Styles =============== */
+body {
+  font-family: 'Outfit', sans-serif;
+  background: linear-gradient(135deg, #fff8f3, #ffe4cc);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* =============== Floating Icons Animation =============== */
+.floating-img {
+  position: absolute;
+  width: 60px;
+  opacity: 0.5;
+  animation: floatY 4s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.img1 { top: 80px; left: 40px; animation-delay: 0s; }
+.img2 { top: 120px; right: 40px; animation-delay: 1s; }
+.img3 { bottom: 80px; left: 20px; animation-delay: 2s; }
+.img4 { bottom: 100px; right: 30px; animation-delay: 3s; }
+
+/* =============== Signup Form =============== */
+.signup-form {
+  background: white;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.07);
+  max-width: 450px;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  animation: fadeInUp 0.8s ease-out;
+  transform: translateY(-30px); /* Move slightly up */
+}
+
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.signup-form h2 {
+  text-align: center;
+  color: #ff6600;
+  margin-bottom: 25px;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+/* =============== Inputs & Button =============== */
+.signup-form input {
+  width: 95%;
+  padding: 14px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.signup-form input:focus {
+  border-color: #ff6600;
+  box-shadow: 0 0 6px rgba(255, 102, 0, 0.3);
+  outline: none;
+}
+
+.signup-form button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  background: #00b894;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s;
+}
+
+.signup-form button:hover {
+  background: #019f74;
+  transform: scale(1.02);
+}
+
+/* =============== Responsive =============== */
+@media (max-width: 500px) {
+  .signup-form {
+    padding: 25px;
+  }
+
+  .signup-form h2 {
+    font-size: 22px;
+  }
+}

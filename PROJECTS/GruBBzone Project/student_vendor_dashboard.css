@@ -1,0 +1,271 @@
+/* ===================
+   Global Styles
+=================== */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fffdf9;
+  margin: 0;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ===================
+   Loader Spinner
+=================== */
+.loader {
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #4caf50;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin: 100px auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ===================
+   Content Fade Animation
+=================== */
+.fade-slide {
+  animation: fadeSlide 0.7s ease-in-out;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===================
+   Profile Section
+=================== */
+.profile {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.profile img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.profile h2 {
+  margin-bottom: 5px;
+  color: #ff6600;
+}
+
+.profile p {
+  font-size: 14px;
+  color: #666;
+}
+
+/* ===================
+   Upload Form
+=================== */
+.upload-form {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  max-width: 500px;
+  width: 100%;
+}
+
+.upload-form label {
+  display: block;
+  margin-top: 18px;
+  font-weight: 600;
+  color: #444;
+}
+
+.upload-form input[type="text"],
+.upload-form input[type="number"],
+.upload-form input[type="file"] {
+  width: 95%;
+  padding: 12px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: border 0.3s ease;
+}
+
+.upload-form input:focus {
+  border-color: #ff6600;
+  outline: none;
+}
+
+.upload-form button[type="submit"] {
+  background: #ff6600;
+  color: white;
+  font-weight: bold;
+  padding: 14px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 10px;
+  width: 100%;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s;
+}
+
+.upload-form button:hover {
+  background: #e65c00;
+  transform: scale(1.03);
+}
+
+/* ===================
+   Preview Section
+=================== */
+.preview {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.preview img {
+  width: 100px;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+
+/* ===================
+   Vendor Status Button
+=================== */
+.status-section {
+  margin: 30px 0;
+  text-align: center;
+}
+
+.status-section label {
+  font-size: 16px;
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+.status-section button {
+  background: #00b894;
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.status-section button:hover {
+  background: #019174;
+}
+
+/* ===================
+   Filter Input
+=================== */
+.filter-bar {
+  margin: 25px 0 10px;
+  text-align: center;
+}
+
+.filter-bar input {
+  padding: 10px 14px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 320px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: border 0.3s ease;
+}
+
+.filter-bar input:focus {
+  border-color: #ff6600;
+}
+
+/* ===================
+   Item List Display
+=================== */
+.item-list {
+  margin-top: 30px;
+  width: 100%;
+  max-width: 700px;
+}
+
+.item-list h3 {
+  text-align: center;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+.dish-card {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dish-card img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* ===================
+   Editable Table
+=================== */
+table {
+  width: 80%;
+  border-collapse: collapse;
+  margin-top: 30px;
+}
+
+th, td {
+  padding: 12px;
+  border: 1px solid #e0e0e0;
+  text-align: center;
+}
+
+th {
+  background: #f8f8f8;
+  color: #555;
+  font-weight: 600;
+}
+
+td input {
+  width: 80%;
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+td button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  border: none;
+  color: white;
+  background: #ff6600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+td button:hover {
+  background: #e65c00;
+}
+
+td button:nth-child(2) {
+  background: #d33;
+}

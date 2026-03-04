@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rider Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="stylesheet" href="rider_dashboard.css">
+</head>
+<body>
+
+<h1>Welcome, Rider</h1>
+
+<div class="profile">
+  <img src="https://www.svgrepo.com/show/382106/avatar-boy-face-man-user.svg" alt="Rider Avatar">
+  <h2>Kwame Boateng</h2>
+  <div class="status available" id="riderStatusLabel">Available</div>
+  <div class="status-toggle">
+    <label for="riderStatus">Change Status:</label>
+    <select id="riderStatus" onchange="updateStatus()">
+      <option value="available">Available</option>
+      <option value="busy">Busy</option>
+      <option value="offline">Offline</option>
+    </select>
+  </div>
+</div>
+
+<div class="dashboard">
+
+  <div class="card">
+    <h3>Active Delivery</h3>
+    <div class="order">
+      <p><strong>From:</strong> KFC Tarkwa</p>
+      <p><strong>To:</strong> Jeffery, University Hostel 5</p>
+      <p><strong>Order:</strong> 2x Wings, 1x Fried Rice</p>
+      <p><strong>Payment:</strong> MoMo</p>
+      <a href="https://www.google.com/maps" class="btn" target="_blank">Navigate</a>
+      <button class="btn" onclick="markDelivered(this)">Mark as Delivered</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Delivery History</h3>
+    <div class="history">
+      <p>✅ 1x Pizza - Tarkwa Main - GHS 25</p>
+      <p>✅ 2x Banku - Nzemaline - GHS 32</p>
+      <p>✅ 1x Kebab - Campus Gate - GHS 10</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Today’s Summary</h3>
+    <div class="total">
+    <p>Total Deliveries: <strong>4</strong></p>
+    <p>Total Earnings: <strong>GHS 85.00</strong></p>
+    <p>Average Time: <strong>19 mins</strong></p>
+    </div>
+  </div>
+
+<div class="card">
+  <h3>Quick Actions</h3>
+ <div class="actions">
+    <button class="btn full-width" onclick="window.location.reload()">🔄 Refresh</button>
+    <button class="btn full-width">📞 Contact Support</button>
+    <button class="btn full-width logout">🚪 Log Out</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+  function markDelivered(button) {
+    button.textContent = "Delivered ✔";
+    button.style.backgroundColor = "#4caf50";
+  }
+
+  function updateStatus() {
+    const status = document.getElementById("riderStatus").value;
+    const label = document.getElementById("riderStatusLabel");
+    label.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+    label.className = "status " + status;
+  }
+</script>
+
+</body>
+</html>

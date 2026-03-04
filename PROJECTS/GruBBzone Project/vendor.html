@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vendor Profile | GruBBzone</title>
+  <link rel="stylesheet" href="vendor.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <div><strong>Vendor Profile</strong></div>
+  <a href="vendor_dashboard.html">← Back to Dashboard</a>
+</header>
+
+<div class="container fade-slide">
+  <div class="profile-section">
+    <img id="profilePic" src="https://via.placeholder.com/120" alt="Vendor Profile">
+    <input type="file" accept="image/*" onchange="updateProfilePic(this)">
+    <div class="vendor-name" contenteditable="true">Maame's Kitchen</div>
+    <div class="stars">⭐️⭐️⭐️⭐️☆</div>
+    <p>Rating: 4.5 / 5</p>
+  </div>
+
+  <div class="status-toggle">
+    <button id="toggleStatus" class="pulse">Available</button>
+  </div>
+
+  <div class="action-grid">
+    <div class="action-card">
+      <h3>Manage Menu</h3>
+      <p>Update and organize your food offerings.</p>
+      <a href="menu_management.html">Go</a>
+    </div>
+    <div class="action-card">
+      <h3>View Deliveries</h3>
+      <p>Track all ongoing and past deliveries.</p>
+      <a href="delivery_tracking.html">Go</a>
+    </div>
+    <div class="action-card">
+      <h3>View Earnings</h3>
+      <p>See your sales performance and analytics.</p>
+      <a href="#">Go</a>
+    </div>
+    <div class="action-card">
+      <h3>Business Settings</h3>
+      <p>Update profile, hours, contact & more.</p>
+      <a href="#">Edit</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 GruBBzone. All rights reserved.
+</footer>
+
+<script>
+  function updateProfilePic(input) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      document.getElementById("profilePic").src = e.target.result;
+    };
+    if (input.files[0]) {
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+
+  document.getElementById("toggleStatus").addEventListener("click", function () {
+    const btn = this;
+    btn.textContent = btn.textContent === "Available" ? "Unavailable" : "Available";
+    btn.classList.toggle("status-off");
+  });
+</script>
+
+</body>
+</html>

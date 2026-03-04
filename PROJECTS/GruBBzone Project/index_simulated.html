@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GruBBzone Homepage</title>
+  <link rel="stylesheet" href="index_stimulated.css">
+
+</head>
+<body>
+
+  <h1>Featured Vendor: Yaa's Bites</h1>
+  <div class="vendor-card" id="vendor123-card">
+    <div class="status" id="vendor-status">Checking status...</div>
+    <div id="vendor-menu">
+      <!-- food cards will be injected here -->
+    </div>
+  </div>
+
+  <script>
+    // Simulated vendor data from dashboard
+    const vendorData = {
+      isOpen: true,
+      items: [
+        {
+          name: "Fried Rice with Chicken",
+          price: "25.00",
+          image: "https://img.freepik.com/free-photo/fried-rice-with-chicken_1339-1816.jpg",
+          timestamp: "2025-06-16 14:20"
+        },
+        {
+          name: "Waakye Combo",
+          price: "18.00",
+          image: "https://img.freepik.com/free-photo/ghanaian-waakye-meal_123827-22341.jpg",
+          timestamp: "2025-06-16 14:45"
+        }
+      ]
+    };
+
+    const card = document.getElementById("vendor123-card");
+    const status = document.getElementById("vendor-status");
+    const menu = document.getElementById("vendor-menu");
+
+    // Update card appearance
+    if (vendorData.isOpen) {
+      card.classList.remove("closed"); card.classList.add("open");
+      status.textContent = "Status: 🟢 Open";
+    } else {
+      card.classList.remove("open"); card.classList.add("closed");
+      status.textContent = "Status: 🔴 Closed";
+    }
+
+    // Populate menu
+    vendorData.items.forEach(item => {
+      const itemDiv = document.createElement("div");
+      itemDiv.className = "menu-item";
+      itemDiv.innerHTML = `<strong>${item.name}</strong> - GHS ${item.price}<br>
+        <img src="${item.image}" alt="${item.name}"/><br/>
+        <small style="color:gray;">Updated: ${item.timestamp}</small>`;
+      menu.appendChild(itemDiv);
+    });
+  </script>
+
+</body>
+</html>

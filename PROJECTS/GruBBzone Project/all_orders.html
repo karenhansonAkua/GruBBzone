@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>All Orders | GruBBzone</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="all_orders.css">
+</head>
+<body>
+
+<header>
+  <div><strong>All Orders</strong></div>
+  <a href="admin.html">← Back to Admin</a>
+</header>
+
+<h1>📋 Order History</h1>
+
+<div class="filter-buttons">
+  <button onclick="filterOrders('all')" class="active">All</button>
+  <button onclick="filterOrders('Pending')">Pending</button>
+  <button onclick="filterOrders('In Progress')">In Progress</button>
+  <button onclick="filterOrders('Ready')">Ready</button>
+</div>
+
+<div class="orders" id="ordersContainer"></div>
+
+<script>
+  let orders = JSON.parse(localStorage.getItem("grubb_orders")) || [];
+  let currentFilter = "all";
+
+  function filterOrders(status) {
+    currentFilter = status;
+    document.querySelectorAll(".filter-buttons button").forEach(btn => btn.classList.remove("active"));
+    document.querySelector(".filter-buttons button[onclick*='" + status + "']").classList.add("active");
+    renderOrders();
+  }
+
+  function changeStatus(index, newStatus) {
+    orders[index].status = newStatus;
+    localStorage.setItem("grubb_orders", JSON.stringify(orders));
+    renderOrders();
+  }
+
+  function renderOrders() {
+    const container = document.getElementById("ordersContainer");
+    container.innerHTML = "";
+
+    const filtered = currentFilter === "all" ? orders : orders.filter(o => o.status === currentFilter);
+
+    if (filtered.length === 0) {
+      container.innerHTML = '<div class="empty">No orders found for this status.</div>';
+      return;
+    }
+
+    filtered.forEach((order, index) => {
+      const card = document.createElement("div");
+      card.className = "order-card";
+
+      const statusClass = order.status === "Ready" ? "ready" :
+                          order.status === "In Progress" ? "inprogress" : "pending";
+
+      card.innerHTML = `
+        <div class="order-info">
+          <p><strong>${order.customer}</strong> — ${new Date(order.timestamp || Date.now()).toLocaleString()}</p>
+          <p>Items: ${order.items.map(i => `${i.qty}x ${i.name}`).join(", ")}</p>
+          <p>Payment: ${order.method}</p>
+          <span class="status ${statusClass}">${order.status}</span>
+          <div class="actions">
+            <button onclick="changeStatus(${orders.indexOf(order)}, 'In Progress')">In Progress</button>
+            <button onclick="changeStatus(${orders.indexOf(order)}, 'Ready')">Mark as Ready</button>
+          </div>
+        </div>
+      `;
+
+      container.appendChild(card);
+    });
+  }
+
+  renderOrders();
+</script>
+
+</body>
+</html>

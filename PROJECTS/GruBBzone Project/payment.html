@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoMo Payment - GruBBzone</title>
+  <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Confirm Mobile Money Payment</h2>
+
+  <div class="form-group">
+    <label for="network">Select Network</label>
+    <select id="network">
+      <option>MTN</option>
+      <option>Vodafone</option>
+      <option>AirtelTigo</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="momoNumber">MoMo Number</label>
+    <input id="momoNumber" type="tel" placeholder="Enter your mobile money number" />
+  </div>
+
+  <button onclick="confirmPayment()">Confirm & Pay</button>
+
+  <div class="success-message" id="successMsg">✅ Payment Successful! Redirecting...</div>
+</div>
+
+<script>
+  function confirmPayment() {
+    const momo = document.getElementById("momoNumber").value;
+    if (!momo || momo.length < 10) {
+      alert("Please enter a valid MoMo number.");
+      return;
+    }
+
+    const msg = document.getElementById("successMsg");
+    msg.style.display = "block";
+    let count = 3;
+    msg.innerText = `✅ Payment Successful! Redirecting in ${count}s...`;
+
+    const interval = setInterval(() => {
+      count--;
+      if (count > 0) {
+        msg.innerText = `✅ Payment Successful! Redirecting in ${count}s...`;
+      } else {
+        clearInterval(interval);
+        window.location.href = "confirmation.html";
+      }
+    }, 1000);
+  }
+</script>
+
+</body>
+</html>

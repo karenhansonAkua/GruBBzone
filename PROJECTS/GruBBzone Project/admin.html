@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard - GruBBzone</title>
+  <link rel="stylesheet" href="admin.css">
+
+</head>
+<body>
+
+<header>🛠️ <span style="color: green;">GruBB</span><span style="color: orange;">zone</span> Admin Dashboard</header>
+
+<div class="dashboard-cards">
+  <div class="card-small">
+    <h3>Total Orders</h3>
+    <p>208</p>
+  </div>
+  <div class="card-small">
+    <h3>Active Vendors</h3>
+    <p>34</p>
+  </div>
+  <div class="card-small">
+    <h3>Online Riders</h3>
+    <p>12</p>
+  </div>
+  <div class="card-small">
+    <h3>Completed Deliveries</h3>
+    <p>194</p>
+  </div>
+</div>
+
+<div class="section">
+  <h2>📦 All Orders</h2>
+  <table>
+    <tr><th>Order ID</th><th>Customer</th><th>Vendor</th><th>Status</th></tr>
+    <tr><td>101</td><td>Jeff</td><td>Waakye Lady</td><td>Preparing</td></tr>
+    <tr><td>102</td><td>Anna</td><td>Pizza Plus</td><td>Out for Delivery</td></tr>
+  </table>
+</div>
+
+<div class="section">
+  <h2>🏪 Vendor Performance</h2>
+  <table>
+    <tr><th>Vendor</th><th>Orders</th><th>Rating</th><th>Actions</th></tr>
+    <tr>
+      <td>Waakye Lady</td><td>88</td><td>⭐ 4.8</td>
+      <td>
+        <button class="approve" onclick="alert('Vendor Approved')">Approve</button>
+        <button class="suspend" onclick="alert('Vendor Suspended')">Suspend</button>
+      </td>
+    </tr>
+    <tr>
+      <td>Pizza Plus</td><td>120</td><td>⭐ 4.5</td>
+      <td>
+        <button class="approve" onclick="alert('Vendor Approved')">Approve</button>
+        <button class="suspend" onclick="alert('Vendor Suspended')">Suspend</button>
+      </td>
+    </tr>
+  </table>
+</div>
+
+<div class="section">
+  <h2>🛵 Rider Activity</h2>
+  <table>
+    <tr><th>Rider</th><th>Status</th><th>Deliveries</th><th>Actions</th></tr>
+    <tr>
+      <td>Kwame</td><td>Active</td><td>45</td>
+      <td>
+        <button class="approve" onclick="alert('Rider Approved')">Approve</button>
+        <button class="suspend" onclick="alert('Rider Suspended')">Suspend</button>
+      </td>
+    </tr>
+    <tr>
+      <td>Sarah</td><td>Busy</td><td>67</td>
+      <td>
+        <button class="approve" onclick="alert('Rider Approved')">Approve</button>
+        <button class="suspend" onclick="alert('Rider Suspended')">Suspend</button>
+      </td>
+    </tr>
+  </table>
+</div>
+
+</body>
+</html>

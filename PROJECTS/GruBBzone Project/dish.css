@@ -1,0 +1,150 @@
+/* Reset */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #fffdf5;
+}
+
+/* Header */
+header {
+  background: #ff9800;
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+header .logo {
+  height: 40px;
+}
+
+.brand-header {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* Dish Container */
+.dish-container {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.dish-container h2 {
+  color: #333;
+}
+
+.dish-container img {
+  width: 80%;
+  max-width: 300px;
+  border-radius: 12px;
+  margin-top: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.dish-price {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 15px 0;
+  color: #2e7d32;
+}
+
+.order-btn {
+  display: inline-block;
+  background: #1db954;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.order-btn:hover {
+  background: #149644;
+}
+
+/* Cart Modal */
+.cart-modal {
+  display: none;
+  position: fixed;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 500px;
+  background: white;
+  padding: 25px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  border-radius: 10px;
+  z-index: 1000;
+}
+
+.cart-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.remove-btn {
+  background: #e53935;
+  color: white;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.cart-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cart-actions button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cart-actions button:first-child {
+  background: #43a047;
+  color: white;
+}
+
+.cart-actions button:last-child {
+  background: #bdbdbd;
+  color: black;
+}
+
+/* Floating Cart Button */
+.floating-cart-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  padding: 15px;
+  background: #00c853;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  transition: background 0.3s ease;
+}
+
+.floating-cart-btn:hover {
+  background: #009624;
+}

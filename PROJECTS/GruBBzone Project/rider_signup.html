@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rider Sign-Up | GruBBzone</title>
+  <link rel="stylesheet" href="rider_signup.css">
+</head>
+<body>
+
+  <div class="container">
+    <h2>🚴‍♂️ Rider Sign-Up</h2>
+    <form id="signupForm">
+      <div class="form-group">
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" placeholder="e.g. Kwame Mensah" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="text" id="phone" placeholder="e.g. 024XXXXXXX" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="e.g. rider@grubbzone.com">
+      </div>
+
+      <div class="form-group">
+        <label for="vehicle">Vehicle Type</label>
+        <select id="vehicle" required>
+          <option value="">Select Type</option>
+          <option>Motorbike</option>
+          <option>Bicycle</option>
+          <option>Car</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="plate">License Plate (Optional)</label>
+        <input type="text" id="plate" placeholder="e.g. GR-1234-22">
+      </div>
+
+      <div class="form-group">
+        <label for="photo">Upload Rider Photo</label>
+        <input type="file" id="photo" accept="image/*" onchange="previewImage()">
+        <img id="preview" class="image-preview" src="#" alt="Photo Preview">
+      </div>
+
+      <button class="btn" type="submit">🚀 Sign Up</button>
+    </form>
+  </div>
+
+  <div id="toast" class="toast">✅ Sign-up complete!</div>
+
+  <script>
+    function previewImage() {
+      const file = document.getElementById('photo').files[0];
+      const preview = document.getElementById('preview');
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          preview.src = e.target.result;
+          preview.style.display = "block";
+        }
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function showToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const fullname = document.getElementById('fullname').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const vehicle = document.getElementById('vehicle').value;
+
+      if (!fullname || !phone || !vehicle) {
+        alert("Please fill all required fields.");
+        return;
+      }
+
+      showToast();
+      setTimeout(() => {
+        this.reset();
+        document.getElementById('preview').style.display = "none";
+      }, 1000);
+    });
+  </script>
+
+</body>
+</html>

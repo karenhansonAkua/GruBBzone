@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Customer Dashboard - GruBBzone</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="customer_dashboard.css">
+
+</head>
+<body>
+
+<nav>
+  <a href="index.html">🍽️ Place a New Order</a>
+</nav>
+
+<div class="container">
+  <div class="profile">
+    <img src="https://www.svgrepo.com/show/382106/avatar-boy-face-man-user.svg" alt="Profile"/>
+    <div>
+      <h3 id="customerName">Welcome, Customer</h3>
+      <p>Email: <span id="customerEmail">-</span></p>
+    </div>
+  </div>
+
+  <h2>Your Order History</h2>
+  <div class="orders" id="orderList">
+    <!-- Orders will appear here -->
+  </div>
+
+  <div class="empty-state" id="emptyMessage" style="display:none;">
+    You haven’t placed any orders yet. 🛒
+  </div>
+</div>
+
+<script>
+  const user = JSON.parse(localStorage.getItem("grubbUser"));
+
+  if (!user || !user.loggedIn || user.role !== "customer") {
+    window.location.href = "login_dashboard.html";
+  } else {
+    document.getElementById("customerName").innerText = "Welcome, " + user.name;
+    document.getElementById("customerEmail").innerText = user.email;
+  }
+
+  const orders = (JSON.parse(localStorage.getItem("grubbOrders")) || []).filter(o => o.customer === user.name);
+
+  const orderList = document.getElementById("orderList");
+  const emptyMessage = document.getElementById("emptyMessage");
+
+  if (orders.length === 0) {
+    emptyMessage.style.display = "block";
+  } else {
+    orders.reverse().forEach((order, i) => {
+      const date = new Date(order.time || Date.now()).toLocaleString();
+      const items = order.items.map(item => `${item.name} x${item.qty}`).join(", ");
+      const card = document.createElement("div");
+      card.className = "order-card fade-slide";
+      card.innerHTML = `
+        <h4>Order #${i + 1}</h4>
+        <div class="order-details">
+          <strong>Date:</strong> ${date}<br>
+          <strong>Items:</strong> ${items}<br>
+          <strong>Total:</strong> GHS ${order.total.toFixed(2)}<br>
+          <strong>Status:</strong> Delivered
+        </div>
+        <button class="reorder-btn" onclick="reorder(${i})">Reorder</button>
+      `;
+      orderList.appendChild(card);
+    });
+  }
+
+  function reorder(index) {
+    const order = orders[index];
+    localStorage.setItem("grubb_cart", JSON.stringify(order.items));
+    alert("✅ Items added to cart. Redirecting...");
+    setTimeout(() => {
+      window.location.href = "cart_dashboard.html";
+    }, 1000);
+  }
+</script>
+
+</body>
+</html>

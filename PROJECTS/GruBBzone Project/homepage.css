@@ -1,0 +1,179 @@
+  body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fffefc;
+      color: #333;
+    }
+    header {
+      background: #FFC107;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 {
+      color: white;
+      font-size: 26px;
+      margin: 0;
+    }
+    .nav-links button {
+      margin-left: 12px;
+      background: white;
+      color: #ff8800;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .hero {
+      background-image: url('https://source.unsplash.com/1600x500/?ghana-food,delivery');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-shadow: 1px 1px 5px black;
+      text-align: center;
+      padding: 100px 20px;
+    }
+    .hero h2 {
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+.hero a {
+  background: #ff8800;
+  color: white;
+  padding: 8px 40px;           /* Less height, more width */
+  border-radius: 999px;        /* Fully oval shape */
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px;
+  display: inline-block;
+  transition: background 0.3s ease;
+}
+
+
+    .hero a:hover {
+      background: #ff9900;
+    }
+    .section {
+      padding: 50px 20px;
+      text-align: center;
+    }
+    .section h3 {
+      font-size: 28px;
+      color: #ff8800;
+      margin-bottom: 20px;
+    }
+    .benefits, .features, .steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 30px;
+    }
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      max-width: 250px;
+      flex: 1 1 200px;
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+    }
+    .card i {
+      font-size: 36px;
+      color: #ff8800;
+      margin-bottom: 10px;
+    }
+    .card p {
+      font-size: 15px;
+    }
+    .footer-cta {
+      background: #ffebcc;
+      padding: 40px;
+      text-align: center;
+    }
+    .footer-cta h3 {
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+    .footer-cta a {
+      background: #ffa600;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+ 
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('./images/photo_2025-06-22_10-00-06.jpg'); 
+    background-size: cover;
+    background-position: center;
+    filter: blur(8px);
+    z-index: -2;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* dark overlay to improve readability */
+    z-index: -1;
+  }
+
+  .highlight-box {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+
+ .hero a {
+  background: #ff8800;
+  color: white;
+  padding: 8px 20px;           /* Less height, more width */
+  border-radius: 90px;        /* Fully oval shape */
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px;
+  display: inline-block;
+  transition: background 0.3s ease;
+}
+
+.hero a:hover {
+  background: #e76f00;
+}

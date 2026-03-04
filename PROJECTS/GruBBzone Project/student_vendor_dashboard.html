@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Vendor Dashboard - GruBBzone</title>
+  <link rel="stylesheet" href="student_vendor_dashboard.css" />
+</head>
+<body>
+  <div class="loader" id="page-loader"></div>
+
+  <div class="dashboard-content fade-slide" id="dashboard-content" style="display: none;">
+    <div class="profile">
+      <img src="https://img.icons8.com/color/96/user-male-circle--v1.png" alt="Vendor Profile" />
+      <h2>Welcome, Vendor</h2>
+      <p>Upload your dishes below. They’ll appear on the homepage once submitted.</p>
+    </div>
+
+    <form class="upload-form" id="uploadForm">
+      <label for="foodname">Food Name</label>
+      <input id="foodname" type="text" required />
+
+      <label for="foodprice">Price (GHS)</label>
+      <input id="foodprice" type="number" required />
+
+      <label for="foodimage">Upload Image</label>
+      <input id="foodimage" type="file" accept="image/*" required />
+
+      <button type="submit">Add to Menu</button>
+      <div class="preview" id="preview"></div>
+    </form>
+
+    <div class="status-section">
+      <label>Vendor Status:</label>
+      <button id="toggleStatus">
+        <span id="statusIcon">🔓</span> Open
+      </button>
+    </div>
+
+    <div class="filter-bar">
+      <input type="text" id="filterInput" placeholder="Filter by name..." />
+    </div>
+
+    <div id="itemList" class="item-list"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('uploadForm');
+    const preview = document.getElementById('preview');
+    const dishData = [];
+    const table = document.createElement('table');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const foodName = document.getElementById('foodname').value;
+      const foodPrice = document.getElementById('foodprice').value;
+      const foodImage = document.getElementById('foodimage').files[0];
+
+      if (foodImage) {
+        const reader = new FileReader();
+        reader.onload = function (event) {
+          dishData.push({ name: foodName, price: foodPrice, image: event.target.result, timestamp: new Date().toLocaleString() });
+          updateTable();
+          renderItemList();
+          form.reset();
+        };
+        reader.readAsDataURL(foodImage);
+      }
+    });
+
+    function renderItemList() {
+      const listContainer = document.getElementById("itemList");
+      listContainer.innerHTML = "<h3>Uploaded Items</h3>";
+      dishData.forEach((dish, index) => {
+        const div = document.createElement("div");
+        div.className = "dish-card";
+        div.innerHTML = `
+          <img src="${dish.image}" alt="dish"/>
+          <div><strong>${dish.name}</strong><br/>GHS ${dish.price}<br/><small>${dish.timestamp}</small></div>
+        `;
+        listContainer.appendChild(div);
+      });
+    }
+
+    function updateTable() {
+      table.innerHTML = '<tr><th>Image</th><th>Name</th><th>Price</th><th>Actions</th></tr>';
+      dishData.forEach((dish, index) => {
+        const row = table.insertRow();
+        row.innerHTML = `
+          <td><img src="${dish.image}" width="60" style="border-radius:6px"/></td>
+          <td><input value="${dish.name}" data-index="${index}" data-type="name"/></td>
+          <td><input value="${dish.price}" data-index="${index}" data-type="price"/></td>
+          <td>
+            <button onclick="saveItem(${index})">Save</button>
+            <button onclick="deleteItem(${index})" style="background:#d33;">Delete</button>
+          </td>`;
+      });
+      preview.innerHTML = '';
+      preview.appendChild(table);
+    }
+
+    function saveItem(index) {
+      const inputs = document.querySelectorAll(`[data-index="${index}"]`);
+      inputs.forEach(input => {
+        const type = input.getAttribute('data-type');
+        dishData[index][type] = input.value;
+      });
+      updateTable();
+      renderItemList();
+    }
+
+    function deleteItem(index) {
+      dishData.splice(index, 1);
+      updateTable();
+      renderItemList();
+    }
+
+    window.addEventListener('load', () => {
+      document.getElementById('page-loader').style.display = 'none';
+      document.getElementById('dashboard-content').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

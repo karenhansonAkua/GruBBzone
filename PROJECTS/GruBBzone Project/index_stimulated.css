@@ -1,0 +1,39 @@
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fffdf7;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #ff6600;
+    }
+    .vendor-card {
+      max-width: 500px;
+      margin: 20px auto;
+      border: 3px solid #ccc;
+      border-radius: 12px;
+      padding: 20px;
+      background: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .vendor-card.open {
+      border-color: #00b894;
+    }
+    .vendor-card.closed {
+      border-color: #d63031;
+    }
+    .status {
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .menu-item {
+      margin: 8px 0;
+      padding: 8px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+    .menu-item img {
+      max-width: 100px;
+      border-radius: 8px;
+    }

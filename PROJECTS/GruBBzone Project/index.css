@@ -1,0 +1,196 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: white;
+  color: #333;
+}
+
+/* Header */
+header {
+  background-color: #28a745;
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.logo img {
+  height: 40px;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+}
+
+.nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav a:hover {
+  color: #e0f7fa;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 60px 20px 40px;
+  background-color: white;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Add a blurred background image using ::before */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('https://images.unsplash.com/photo-1551218808-94e220e084d2'); /* Change this URL to any image you want */
+  background-size: cover;
+  background-position: center;
+  opacity: 0.2;
+  filter: blur(8px);
+  z-index: -1;
+}
+
+.hero h1 {
+  font-size: 36px;
+  color: #2e7d32;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 18px;
+  color: #555;
+  margin: 10px 0 30px;
+}
+
+.cta {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.cta a {
+  padding: 12px 26px;
+  background: #43a047;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.cta a:hover {
+  background: #2e7d32;
+  transform: translateY(-2px);
+}
+
+.cta .alt-btn {
+  background: #ffa000;
+}
+
+.cta .alt-btn:hover {
+  background: #fb8c00;
+}
+
+/* Carousel Section */
+.carousel {
+  padding: 50px 20px;
+  background: white;
+  text-align: center;
+}
+
+.carousel h2 {
+  font-size: 26px;
+  color: #2e7d32;
+  margin-bottom: 30px;
+}
+
+.carousel-items {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 10px;
+}
+
+.carousel-item {
+  min-width: 200px;
+  background: #fafafa;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  padding: 10px;
+  flex-shrink: 0;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.carousel-item:hover {
+  transform: scale(1.05);
+}
+
+.carousel-item img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.carousel-item h3 {
+  margin: 10px 0 5px;
+  font-size: 18px;
+  color: #2e7d32;
+}
+
+.carousel-item p {
+  margin: 0;
+  font-weight: bold;
+  color: #444;
+}
+
+/* Footer */
+footer {
+  background: #f1f1f1;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  color: #666;
+  margin-top: 50px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .nav {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .carousel-items {
+    flex-direction: column;
+    align-items: center;
+  }
+}

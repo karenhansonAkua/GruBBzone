@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dish Details - GruBBzone</title>
+  <link rel="stylesheet" href="dish.css" />
+</head>
+<body>
+  <header>
+    <a href="index.html"><img class="logo" src="logo.png" alt="Logo" /></a>
+    <h1 class="brand-header">🍽️ Dish Details</h1>
+  </header>
+
+  <main class="dish-container">
+    <h2 id="dishName">Loading...</h2>
+    <img id="dishImage" alt="Dish Image" src="" />
+    <p id="dishPrice" class="dish-price"></p>
+    <p id="dishDescription">Loading description...</p>
+    <a href="payment.html" class="order-btn">Order Now</a>
+  </main>
+
+  <div id="cartModal" class="cart-modal">
+    <h3>Your Cart</h3>
+    <div id="cartItems"></div>
+    <div class="cart-actions">
+      <button onclick="placeOrder()">✅ Place Order</button>
+      <button onclick="closeCart()">✖ Close</button>
+    </div>
+  </div>
+
+  <button class="floating-cart-btn" onclick="openCart()">🛒</button>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const dish = urlParams.get("dish");
+
+    const dishData = {
+      "Shawarma": {
+        img: "dish3.jpg",
+        price: "GHS 30",
+        description: "Grilled beef/chicken rolled in flatbread with veggies and sauce."
+      },
+      "Dish 4": {
+        img: "dish4.jpg",
+        price: "GHS 24",
+        description: "Savory meal with rice, salad and choice of meat."
+      },
+      "Dish 5": {
+        img: "dish5.jpg",
+        price: "GHS 25",
+        description: "Classic jollof rice with chicken, spicy and satisfying."
+      },
+      "Dish 6": {
+        img: "dish6.jpg",
+        price: "GHS 26",
+        description: "Deliciously spiced noodles with meat and egg toppings."
+      }
+    };
+
+    const selectedDish = dishData[dish];
+    document.getElementById("dishName").innerText = dish || "Dish";
+    document.getElementById("dishPrice").innerText = selectedDish?.price || "";
+    document.getElementById("dishImage").src = selectedDish?.img || "";
+    document.getElementById("dishDescription").innerText = selectedDish?.description || "";
+
+    let cart = JSON.parse(localStorage.getItem("grubbCart")) || [];
+
+    function openCart() {
+      const modal = document.getElementById("cartModal");
+      const cartItems = document.getElementById("cartItems");
+      cartItems.innerHTML = "";
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = "<p>Your cart is empty.</p>";
+      } else {
+        cart.forEach((item, index) => {
+          const div = document.createElement("div");
+          div.className = "cart-item";
+          div.innerHTML = `${item.name} - GHS${item.price} x ${item.qty} 
+          <button onclick="removeItem(${index})" class="remove-btn">Remove</button>`;
+          cartItems.appendChild(div);
+        });
+      }
+
+      modal.style.display = "block";
+    }
+
+    function closeCart() {
+      document.getElementById("cartModal").style.display = "none";
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem("grubbCart", JSON.stringify(cart));
+      openCart();
+    }
+
+    function placeOrder() {
+      const orders = JSON.parse(localStorage.getItem("grubbOrders")) || [];
+      const order = { cart: cart, date: new Date().toLocaleString() };
+      orders.push(order);
+      localStorage.setItem("grubbOrders", JSON.stringify(orders));
+      cart = [];
+      localStorage.removeItem("grubbCart");
+      alert("Order placed successfully!");
+      closeCart();
+    }
+  </script>
+</body>
+</html>

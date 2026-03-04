@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Summary - GruBBzone</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="order_summary.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>Order Summary</h1>
+  <div class="summary-box">
+   <div class="order-header">
+  <div class="order-id" id="orderId"></div>
+  <div class="total" id="totalAmount">Total: GHS 0.00</div>
+</div>
+<h3>Items</h3>
+    <div id="itemsList"></div>
+    
+    <div class="field">
+      <label for="nameField">Name</label>
+      <input type="text" id="nameField" required>
+    </div>
+    <div class="field">
+      <label for="locationField">Room/Hostel</label>
+      <input type="text" id="locationField" required>
+    </div>
+    <div class="field">
+      <label for="paymentField">Payment Method</label>
+      <input type="text" id="paymentField" readonly>
+    </div>
+
+    <a class="back-link" href="cart_dashboard.html">← Edit Cart</a>
+    <button class="confirm-btn" onclick="confirmOrder()">Confirm & Place Order</button>
+    <div class="success-message" id="successMessage">✅ Order placed successfully!</div>
+  </div>
+</div>
+
+<script>
+  const storedOrders = JSON.parse(localStorage.getItem("grubb_orders")) || [];
+  const currentOrder = storedOrders[storedOrders.length - 1];
+  const orderId = "ORD-" + Math.floor(Math.random() * 90000 + 10000);
+
+  if (currentOrder) {
+    document.getElementById("paymentField").value = currentOrder.method || "";
+    document.getElementById("totalAmount").textContent = "Total: GHS " + currentOrder.total.toFixed(2);
+    document.getElementById("itemsList").innerHTML = currentOrder.items.map(item =>
+      `<div class='order-item'>${item.qty}x ${item.name}</div>`).join("");
+    document.getElementById("nameField").value = currentOrder.customer || "";
+  }
+
+  document.getElementById("orderId").textContent = "Order ID: " + orderId;
+
+  function confirmOrder() {
+    const name = document.getElementById("nameField").value.trim();
+    const location = document.getElementById("locationField").value.trim();
+
+    if (!name || !location) {
+      alert("Please enter your name and location.");
+      return;
+    }
+
+    document.getElementById("successMessage").style.display = "block";
+    setTimeout(() => {
+      window.location.href = "thank_you.html";
+    }, 2000);
+  }
+</script>
+
+</body>
+</html>

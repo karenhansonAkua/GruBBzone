@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vendor Orders | GruBBzone</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor_orders.css">
+</head>
+<body>
+  <h2>🍽️ Your Incoming Orders</h2>
+  <div class="orders-container" id="orders">
+    
+    <div class="order-card fade-in">
+      <div class="order-header">
+        <h4>Order #001 - Jeffery</h4>
+        <span class="badge pending">Pending</span>
+      </div>
+      <div class="order-details">
+        2x Chicken Wings, 1x Fried Rice<br>
+        📍 University Hostel 5<br>
+        💳 Mobile Money
+      </div>
+      <div class="status-controls">
+        <button onclick="updateStatus(this, 'preparing')">Mark Preparing</button>
+        <button onclick="updateStatus(this, 'ready')">Mark Ready</button>
+      </div>
+    </div>
+
+    <div class="order-card fade-in delay-1">
+      <div class="order-header">
+        <h4>Order #002 - Ama</h4>
+        <span class="badge preparing">Preparing</span>
+      </div>
+      <div class="order-details">
+        1x Jollof Rice, 1x Soft Drink<br>
+        📍 Tarkwa Hall 2<br>
+        💵 Cash
+      </div>
+      <div class="status-controls">
+        <button onclick="updateStatus(this, 'ready')">Mark Ready</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function updateStatus(button, status) {
+      const card = button.closest('.order-card');
+      const badge = card.querySelector('.badge');
+      badge.className = 'badge ' + status;
+      badge.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+    }
+  </script>
+</body>
+</html>

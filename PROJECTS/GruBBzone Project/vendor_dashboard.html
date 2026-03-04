@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vendor Dashboard | GruBBzone</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor_dashboard.css">
+</head>
+<body>
+
+  <div class="header fade-in">
+    <h2>👋 Welcome, Shooters Bar & Grill</h2>
+    <div class="status-toggle">
+      <label for="vendorStatus">Status:</label>
+      <input type="checkbox" id="vendorStatus" checked />
+      <span id="statusLabel">Online</span>
+    </div>
+  </div>
+
+  <div class="dashboard-cards slide-up">
+    <div class="card glow">
+      <h3>📦 New Orders</h3>
+      <p>12 Today</p>
+    </div>
+    <div class="card glow delay-1">
+      <h3>💰 Total Earnings</h3>
+      <p>GHS 1,240</p>
+    </div>
+    <div class="card glow delay-2">
+      <h3>⭐ Rating</h3>
+      <p>4.6 (120 reviews)</p>
+    </div>
+  </div>
+
+  <div class="orders-section slide-up">
+    <h3>Recent Orders</h3>
+    <div class="order-item">
+      <span>🍛 Jollof Rice x2 - John Doe</span>
+      <div class="order-buttons">
+        <button class="accept">Accept</button>
+        <button class="reject">Reject</button>
+      </div>
+    </div>
+    <div class="order-item">
+      <span>🌯 Shawarma x1 - Ama K.</span>
+      <div class="order-buttons">
+        <button class="accept">Accept</button>
+        <button class="reject">Reject</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-analytics fade-in delay-2">
+    <h3>📈 Insights</h3>
+    <p>Your busiest hour is <strong>12:00 PM</strong>. Keep your menu updated and your status online to catch more lunch orders!</p>
+  </div>
+
+  <div class="action-buttons slide-up delay-3">
+    <a href="menu_management.html" class="btn">🍽️ Manage Menu</a>
+  </div>
+
+  <script>
+    const vendorStatus = document.getElementById("vendorStatus");
+    const statusLabel = document.getElementById("statusLabel");
+
+    vendorStatus.addEventListener("change", () => {
+      statusLabel.textContent = vendorStatus.checked ? "Online" : "Offline";
+    });
+  </script>
+
+</body>
+</html>

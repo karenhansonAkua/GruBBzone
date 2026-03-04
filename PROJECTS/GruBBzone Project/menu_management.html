@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Menu Management | GruBBzone</title>
+  <link rel="stylesheet" href="menu_management.css">
+</head>
+<body>
+
+  <div class="header">
+    <h2>🍽️ Vendor Menu Manager</h2>
+    <p class="subtitle">Add, preview, and manage your dishes with ease</p>
+  </div>
+
+  <div class="form-container">
+    <div class="form-group">
+      <label for="name">Food Name</label>
+      <input type="text" id="name" placeholder="e.g. Jollof with Grilled Chicken" required>
+    </div>
+
+    <div class="form-group">
+      <label for="price">Price (₵)</label>
+      <input type="number" id="price" step="0.01" min="0" placeholder="e.g. 30.00" required>
+    </div>
+
+    <div class="form-group">
+      <label for="category">Category</label>
+      <select id="category" required>
+        <option value="">Select Category</option>
+        <option>Main Dish</option>
+        <option>Snack</option>
+        <option>Drink</option>
+        <option>Dessert</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="desc">Short Description</label>
+      <textarea id="desc" rows="2" placeholder="e.g. Comes with salad and shito sauce"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="stock">Max Quantity Available</label>
+      <input type="number" id="stock" min="0" placeholder="e.g. 20">
+    </div>
+
+    <div class="form-inline">
+      <input type="checkbox" id="featured">
+      <label for="featured">Mark as Featured</label>
+    </div>
+
+    <div class="form-group">
+      <label for="image">Upload Image</label>
+      <input type="file" id="image" accept="image/*">
+    </div>
+
+    <div class="form-inline">
+      <input type="checkbox" id="available" checked>
+      <label for="available">Available</label>
+    </div>
+
+   <div class="btn-container">
+  <button class="btn" onclick="addMenuItem()">Add to Menu</button>
+</div>
+
+  </div>
+
+  <div class="preview-container" id="menuPreview"></div>
+  <div id="toast" class="toast">✅ Item Added to Menu!</div>
+
+  <script>
+    function addMenuItem() {
+      const name = document.getElementById('name').value.trim();
+      const price = document.getElementById('price').value;
+      const category = document.getElementById('category').value;
+      const desc = document.getElementById('desc').value;
+      const stock = document.getElementById('stock').value;
+      const available = document.getElementById('available').checked;
+      const featured = document.getElementById('featured').checked;
+      const image = document.getElementById('image').files[0];
+
+      if (!name || !price || !category) {
+        alert("Please fill in all required fields.");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const card = document.createElement('div');
+        card.className = 'menu-card';
+        card.innerHTML = `
+          <div class="card-header">
+            <strong>${name}</strong>
+            ${featured ? '<span class="badge featured-badge">FEATURED</span>' : ''}
+          </div>
+          <div class="card-body">
+            <p><strong>₵${parseFloat(price).toFixed(2)}</strong> - <em>${category}</em></p>
+            <p class="desc">${desc}</p>
+            <p>Stock: ${stock || 'N/A'} ${stock && stock < 5 ? '<span class="badge low-stock">Low Stock</span>' : ''}</p>
+            <p>Status: <span style="color:${available ? 'green' : 'red'}">${available ? 'Available' : 'Unavailable'}</span></p>
+            ${image ? `<img src="${e.target.result}" alt="Food Image"/>` : ''}
+          </div>
+        `;
+        document.getElementById('menuPreview').prepend(card);
+        showToast();
+      };
+
+      if (image) {
+        reader.readAsDataURL(image);
+      } else {
+        reader.onload({ target: { result: "" } });
+      }
+
+      document.getElementById('name').value = '';
+      document.getElementById('price').value = '';
+      document.getElementById('category').value = '';
+      document.getElementById('desc').value = '';
+      document.getElementById('stock').value = '';
+      document.getElementById('image').value = '';
+      document.getElementById('available').checked = true;
+      document.getElementById('featured').checked = false;
+    }
+
+    function showToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+  </script>
+
+</body>
+</html>

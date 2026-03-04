@@ -1,0 +1,79 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #8BC34A, #FFE1C4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  color: #333;
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+.container {
+  max-width: 600px;
+  padding: 20px;
+}
+
+.hero-img {
+  width: 180px;
+  margin: 25px auto;
+  animation: fadeIn 1.2s ease;
+}
+
+h1 {
+  font-size: 32px;
+  color: #2e7d32;
+  margin-bottom: 10px;
+  animation: fadeIn 1.4s ease;
+}
+
+p {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 25px;
+  animation: fadeIn 1.6s ease;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  animation: fadeIn 1.8s ease;
+}
+
+.hero-btn {
+  padding: 14px 25px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  color: white;
+  background: linear-gradient(to right, #43a047, #66bb6a);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.alt-btn {
+  background: linear-gradient(to right, #ffa000, #ffca28);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 600px) {
+  .buttons {
+    flex-direction: row;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+ <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>
+   Select Your Role
+  </title>
+  <link rel="stylesheet" href="role_selector.css">
+
+</head>
+<body>
+<div class="role-container">
+<h2>
+    Who Are You?
+   </h2>
+<div class="roles">
+<div class="role-card" onclick="handleRedirect('vendor')">
+<img alt="Vendor Cooking" src="vendor_cooking.png" style="width: 100%; border-radius: 10px; margin-bottom: 10px;"/>
+<p>Vendor</p>
+</div>
+
+
+<div class="role-card" onclick="handleRedirect('rider')">
+<img alt="Rider" src="https://cdn-icons-png.flaticon.com/512/854/854878.png"/>
+<p>
+      Rider
+     </p>
+</div>
+<div class="role-card" onclick="handleRedirect('customer')">
+<img alt="Customer Eating" src="customer_eating.png" style="width: 100%; border-radius: 10px; margin-bottom: 10px;"/>
+<p>Customer</p>
+</div>
+</div>
+</div>
+<script>
+   function handleRedirect(role) {
+            const urlParams = new URLSearchParams(window.location.search);
+            const intent = urlParams.get('intent'); // 'signup' or 'login'
+
+            if (intent === 'signup') {
+                if (role === 'customer') {
+                    window.location.href = 'customer_signup.html';
+                } else if (role === 'vendor') {
+                    window.location.href = 'vendor_type_selector.html';
+                } else if (role === 'rider') {
+                    window.location.href = 'vendor_signup.html';
+                }
+            } else {
+                if (role === 'customer') {
+                    window.location.href = 'customer_login.html';
+                } else if (role === 'vendor') {
+                    window.location.href = 'vendor_type_selector.html';
+                } else if (role === 'rider') {
+                    window.location.href = 'rider_login.html';
+                }
+            }
+        }
+  </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GruBBzone Cart</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="cart_dashboard.css">
+</head>
+<body>
+
+<header>
+  <h2>🛒<span style="color: green;">GruBB</span><span style="color: #f57c00;">zone</span> Cart</h2>
+  <a href="customer_dashboard.html">← Back to Dashboard</a>
+</header>
+
+<h1>🛍 Your Cart</h1>
+<div class="progress">
+  <div class="step active">Cart</div>
+  <div class="step">Summary</div>
+  <div class="step">Confirmation</div>
+</div>
+
+<div class="cart-container" id="cartContainer"></div>
+
+<div class="summary" id="cartTotal">Total: GHS 0.00</div>
+<button class="checkout-btn" onclick="goToSummary()">Proceed to Summary</button>
+
+<script>
+  let cart = JSON.parse(localStorage.getItem("grubb_cart")) || [];
+
+  function updateCart() {
+    const container = document.getElementById("cartContainer");
+    container.innerHTML = "";
+
+    if (cart.length === 0) {
+      container.innerHTML = '<div class="empty-message">Your cart is empty.</div>';
+      document.getElementById("cartTotal").textContent = "Total: GHS 0.00";
+      return;
+    }
+
+    let total = 0;
+
+    cart.forEach((item, index) => {
+      const div = document.createElement("div");
+      div.className = "cart-item";
+      total += item.price * item.quantity;
+
+      div.innerHTML = `
+        <img src="${item.image}" alt="${item.name}">
+        <div class="cart-item-info">
+          <h3>${item.name}</h3>
+          <p>GHS ${item.price.toFixed(2)}</p>
+          <div class="quantity-controls">
+            <button onclick="changeQty(${index}, -1)">-</button>
+            <span>${item.quantity}</span>
+            <button onclick="changeQty(${index}, 1)">+</button>
+            <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+          </div>
+        </div>
+      `;
+
+      container.appendChild(div);
+    });
+
+    document.getElementById("cartTotal").textContent = "Total: GHS " + total.toFixed(2);
+  }
+
+  function changeQty(index, delta) {
+    const newQty = cart[index].quantity + delta;
+    if (newQty < 1 || newQty > 10) return;
+    cart[index].quantity = newQty;
+    localStorage.setItem("grubb_cart", JSON.stringify(cart));
+    updateCart();
+  }
+
+  function removeItem(index) {
+    cart.splice(index, 1);
+    localStorage.setItem("grubb_cart", JSON.stringify(cart));
+    updateCart();
+  }
+
+  function goToSummary() {
+    if (cart.length === 0) {
+      alert("Your cart is empty!");
+      return;
+    }
+    window.location.href = "order_summary.html";
+  }
+
+  updateCart();
+</script>
+
+</body>
+</html>
